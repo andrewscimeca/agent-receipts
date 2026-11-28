@@ -1,0 +1,34 @@
+{
+  "kind": "sheet",
+  "source": "../estimate.xlsx",
+  "location": {
+    "tab": "Estimate",
+    "cell": "E5",
+    "row_label": "Total",
+    "column_label": "Amount"
+  },
+  "value_as_read": 1791,
+  "number_format": "\"$\"#,##0.00",
+  "formula": "=SUM(E2:E4)",
+  "hidden": null,
+  "encoding": null,
+  "rank": 1,
+  "sha256": "c799c55df813488d1e97adfb01f7ef4e132d84b4929bf260515af79e8f5ba0ac",
+  "source_saved": "2026-11-27T23:37:06+00:00",
+  "source_saved_by_document": "2026-11-27T23:37:06+00:00",
+  "read_at": "2026-11-27T23:37:06+00:00",
+  "reader": "spot.py 2.0",
+  "checks": [
+    {
+      "check": "saved result agrees with its formula",
+      "against": "=SUM(E2:E4)",
+      "result": "pass",
+      "recalculated": 1791.0,
+      "at": "2026-11-27T23:37:06+00:00"
+    }
+  ],
+  "picture_note": "drawn by the reader from the saved cell values, not a screenshot of the spreadsheet program",
+  "picture": "estimate-total.png",
+  "picture_sha256": "e7f3e3e1a5acdf85fbd5e39f26ca61674c39d3b3892bef79922f81d1bcd70b89",
+  "picture_header_px": 112
+}

@@ -1,0 +1,39 @@
+{
+  "kind": "pdf",
+  "source": "../invoice.pdf",
+  "location": {
+    "page": 1,
+    "pages": 1,
+    "box_pt": [
+      458.5,
+      255.3,
+      508.6,
+      267.9
+    ]
+  },
+  "value_as_read": "$1,791.00",
+  "quote": "$1,791.00",
+  "searched_for": "$1,791.00",
+  "match": {
+    "nth": 1,
+    "of": 1
+  },
+  "rank": 1,
+  "sha256": "0bd6bd86287ae45104505e0ad7aa025e1b63cbdc2b03e59e990433d97072e0d5",
+  "source_saved": "2026-11-27T23:37:06+00:00",
+  "source_saved_by_document": "Fri Nov 27 23:37:06 2026 UTC",
+  "read_at": "2026-11-27T23:37:06+00:00",
+  "reader": "spot.py 2.0",
+  "checks": [
+    {
+      "check": "visible at the spot",
+      "against": "OCR of the boxed area",
+      "result": "pass",
+      "read": "$1,791.00",
+      "at": "2026-11-27T23:37:06+00:00"
+    }
+  ],
+  "picture": "invoice-total.png",
+  "picture_sha256": "d133f94d5921061ced9f5ba7de5b10d69b7fd9f5077906162a20fad25d6a2199",
+  "picture_header_px": 90
+}

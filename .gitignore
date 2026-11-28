@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+private-words.txt
+checks.jsonl
