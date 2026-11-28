@@ -3,7 +3,7 @@
 
     status.py --doing "..." --will "..." --why "..." [--who NAME] [--session ID]
 
-Appends one line to ~/.local/state/source-proof/status/<session>.jsonl, where <session>
+Appends one line to ~/.local/state/receipts/status/<session>.jsonl, where <session>
 is $CLAUDE_CODE_SESSION_ID (or --session). A monitor shows the latest line on the agent's
 card, so nobody has to ask. Helpers pass --who with their task name, so their lines are
 told apart from the main agent's.
@@ -14,7 +14,7 @@ or relative to where this runs; a :line suffix is fine) or a web link. Words lik
 """
 import argparse, datetime, json, os, re, sys
 
-STATE = os.path.expanduser(os.environ.get("SOURCE_PROOF_STATE", "~/.local/state/source-proof"))
+STATE = os.path.expanduser(os.environ.get("RECEIPTS_STATE", "~/.local/state/receipts"))
 MAX_LEN = 600
 URL = re.compile(r"https?://[^\s\"'<>)\]]+\.[^\s\"'<>)\]]+")
 

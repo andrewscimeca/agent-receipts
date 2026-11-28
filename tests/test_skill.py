@@ -267,7 +267,7 @@ class CheckSources(Base):
 
 class Status(Base):
     def status(self, why):
-        env = {**ENV, "SOURCE_PROOF_STATE": self.d}
+        env = {**ENV, "RECEIPTS_STATE": self.d}
         return run(os.path.join(S, "status.py"), "--doing", "Pricing the office chairs", "--will", "Nothing is sent anywhere",
                    "--why", why, "--session", "abcdef12", env=env, cwd=ROOT)
 
@@ -360,7 +360,7 @@ class Dashboard(Base):
         with socket.socket() as s:
             s.bind(("127.0.0.1", 0))
             port = s.getsockname()[1]
-        env = {**ENV, "SOURCE_PROOF_PROJECTS": str(Path(self.d, "projects")), "SOURCE_PROOF_STATE": str(Path(self.d, "state"))}
+        env = {**ENV, "RECEIPTS_PROJECTS": str(Path(self.d, "projects")), "RECEIPTS_STATE": str(Path(self.d, "state"))}
         srv = subprocess.Popen([sys.executable, os.path.join(S, "board.py"), "--port", str(port), "--days", "100000"], env=env,
                                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         try:

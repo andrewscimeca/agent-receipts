@@ -41,7 +41,7 @@ RULE = (210, 210, 206)
 PAPER = (250, 250, 247)
 HILITE = (255, 236, 150)
 MAGENTA = (255, 0, 255)
-UA = "Mozilla/5.0 (X11; Linux x86_64) source-proof spot.py/2.0"
+UA = "Mozilla/5.0 (X11; Linux x86_64) agent-receipts spot.py/2.0"
 
 
 # ---------------------------------------------------------------- shared

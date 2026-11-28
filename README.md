@@ -1,8 +1,14 @@
-# source-proof
+# agent-receipts
 
-**Make your AI agents show where every number came from.**
+**Receipts for every number your AI agent uses.**
 
-A skill for Claude Code (and plain instructions any agent can follow) that makes every number, price, date or fact an agent will act on (a price, a total, a figure in a report or something sent to a customer) carry its source: the record, the exact spot inside it, when it was read, a screenshot of that spot, and the check it passed. If it can't show that, it doesn't show the number.
+Grounding and citations for AI agents, with a screenshot of the exact spot each value came from. A skill for Claude Code (and plain instructions any agent can follow) that makes every number, price, date or fact an agent will act on (a price, a total, a figure in a report or something sent to a customer) carry its receipt: the record, the exact spot inside it, when it was read, a screenshot of that spot, and the check it passed. If it can't show that, it doesn't show the number. That stops the most expensive kind of AI hallucination: a confident, made-up figure.
+
+- **Grounding:** an agent can only use a value it read from a real record, and the read refuses when the words are not really there.
+- **Citations with proof:** every value links to a screenshot of the exact spot, with a fingerprint of the file.
+- **Freshness:** one command re-reads every saved receipt and flags any source that changed since.
+- **Agent observability:** a local dashboard shows what every agent is doing, why, and every file it read and changed, straight from its saved tool calls.
+- **Safe to share:** a privacy check looks for your private names, keys and paths before anything leaves your machine.
 
 | A PDF, the price boxed | A spreadsheet, the cell outlined |
 |---|---|
@@ -38,7 +44,7 @@ This skill makes those answers part of the work, so nobody has to ask.
 ## Install
 
 ```bash
-git clone <this repo> ~/.claude/skills/source-proof
+git clone <this repo> ~/.claude/skills/receipts
 pip install pillow openpyxl
 
 # PDFs need poppler, and the visible-spot check and the privacy check need tesseract
@@ -86,7 +92,7 @@ To have every agent post its Doing / Will happen / Why it's right without being 
 ```markdown
 On any job with more than a few steps: at the start, at each milestone, and before anything that
 sends, deletes, spends or changes shared data, run
-`python3 ~/.claude/skills/source-proof/scripts/status.py --doing "..." --will "..." --why "..."`
+`python3 ~/.claude/skills/receipts/scripts/status.py --doing "..." --will "..." --why "..."`
 and say the same three lines in chat. "Why" names a file or link that proves it.
 ```
 
@@ -105,8 +111,8 @@ It listens on this machine only. `--host 0.0.0.0` opens it to your network, and 
 ## Before you share anything
 
 ```bash
-mkdir -p ~/.config/source-proof
-echo "Your Company Name" >> ~/.config/source-proof/private-words.txt   # names, clients, products, places
+mkdir -p ~/.config/receipts
+echo "Your Company Name" >> ~/.config/receipts/private-words.txt   # names, clients, products, places
 python3 scripts/privacy_check.py path/to/folder
 ```
 
@@ -114,7 +120,7 @@ It checks file and folder names, text (also after undoing HTML, %-encoding and b
 
 ## Seeing it in your own monitor
 
-`status.py` writes one JSON line per update to `~/.local/state/source-proof/status/<session-id>.jsonl`. A monitor can show the latest line on each agent's card.
+`status.py` writes one JSON line per update to `~/.local/state/receipts/status/<session-id>.jsonl`. A monitor can show the latest line on each agent's card.
 
 A monitor can also build a Sources view for any Claude Code agent with no help from the agent at all. Every tool call is saved in the session's transcript (`~/.claude/projects/<project>/<session-id>.jsonl`, helpers under `<session-id>/subagents/`). Read the `tool_use` blocks and you have every file the agent read (`Read`), every file it changed (`Write`, `Edit`), every search, web page, command and helper. That list is the record itself, not the agent's summary, and reading it costs no model tokens.
 

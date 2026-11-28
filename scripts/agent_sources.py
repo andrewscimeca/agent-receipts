@@ -19,7 +19,7 @@ from pathlib import Path
 from typing import Optional
 
 HOME = str(Path.home())
-PROJECTS_DIR = Path(os.path.expanduser(os.environ.get("SOURCE_PROOF_PROJECTS", "~/.claude/projects")))
+PROJECTS_DIR = Path(os.path.expanduser(os.environ.get("RECEIPTS_PROJECTS", "~/.claude/projects")))
 
 READ_TOOLS = {"Read": "file_path", "NotebookRead": "notebook_path"}
 WRITE_TOOLS = {"Write": "file_path", "Edit": "file_path", "MultiEdit": "file_path", "NotebookEdit": "notebook_path"}
@@ -280,12 +280,12 @@ def picture_path(tp: Path, n: int) -> Optional[str]:
     return None
 
 
-STATE = Path(os.path.expanduser(os.environ.get("SOURCE_PROOF_STATE", "~/.local/state/source-proof")))
+STATE = Path(os.path.expanduser(os.environ.get("RECEIPTS_STATE", "~/.local/state/receipts")))
 _status_cache: dict[str, tuple] = {}
 
 
 def status_from_file(session_id: str) -> Optional[dict]:
-    """Latest line written by the source-proof skill's status.py for this session."""
+    """Latest line written by the receipts skill's status.py for this session."""
     f = STATE / "status" / f"{session_id}.jsonl"
     try:
         st = f.stat()

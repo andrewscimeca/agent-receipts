@@ -4,7 +4,7 @@
     python3 examples/make_board_demo.py
 
 Nothing here reads your real chats: the dashboard is pointed at a throwaway folder
-(SOURCE_PROOF_PROJECTS), a throwaway status folder (SOURCE_PROOF_STATE) and a made-up
+(RECEIPTS_PROJECTS), a throwaway status folder (RECEIPTS_STATE) and a made-up
 home folder, and the two source pictures are taken fresh inside that made-up project.
 Takes the picture with Playwright when it is installed, else with Chrome or Chromium.
 """
@@ -34,7 +34,7 @@ def build(base):
     open(os.path.join(work, "requests", "order-request.md"), "w").write("6 office chairs, 12 cases of paper, delivered.\n")
     env = {**os.environ, "TZ": "UTC", "PYTHONDONTWRITEBYTECODE": "1"}
     spot = os.path.join(ROOT, "scripts", "spot.py")
-    spot_cmd = "python3 ~/.claude/skills/source-proof/scripts/spot.py"
+    spot_cmd = "python3 ~/.claude/skills/receipts/scripts/spot.py"
     reads = [(["pdf", "suppliers/invoice.pdf", "--find", "$1,791.00"], "invoice-total", "Take a picture of the invoice total"),
              (["sheet", "estimate.xlsx", "--tab", "Estimate", "--cell", "E5"], "estimate-total", "Take a picture of the estimate total cell")]
     results = []
@@ -74,7 +74,7 @@ def build(base):
     for (args, rid, desc), res, k in zip(reads, results, (4, 5)):
         chat += call("Bash", {"command": f"{spot_cmd} {' '.join(repr(a) if '$' in a else a for a in args)} --out evidence --id {rid}",
                               "description": desc}, k, res)
-    chat += call("Bash", {"command": "python3 ~/.claude/skills/source-proof/scripts/check_sources.py evidence",
+    chat += call("Bash", {"command": "python3 ~/.claude/skills/receipts/scripts/check_sources.py evidence",
                           "description": "Re-check both sources before quoting"}, 6, check.stdout)
     chat += call("Agent", {"description": "Check the delivery charge against the carrier rate sheet", "subagent_type": "Explore"}, 7)
     chat += call("WebFetch", {"url": "https://example.com/"}, 8)
@@ -130,7 +130,7 @@ def main():
     base = tempfile.mkdtemp()
     try:
         projects, state, home = build(base)
-        env = {**os.environ, "SOURCE_PROOF_PROJECTS": projects, "SOURCE_PROOF_STATE": state, "TZ": "UTC", "HOME": home,
+        env = {**os.environ, "RECEIPTS_PROJECTS": projects, "RECEIPTS_STATE": state, "TZ": "UTC", "HOME": home,
                "PYTHONDONTWRITEBYTECODE": "1"}
         srv = subprocess.Popen([sys.executable, os.path.join(ROOT, "scripts", "board.py"), "--port", str(PORT)],
                                cwd=ROOT, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)

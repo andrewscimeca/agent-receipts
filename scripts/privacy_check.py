@@ -10,8 +10,8 @@ It is a pattern check, not a proof: it finds what it knows to look for, so put e
 you care about in your words list, and still read what you publish.
 
 What it looks for:
-  - your private words: one per line in ~/.config/source-proof/private-words.txt (or --words,
-    or $SOURCE_PROOF_PRIVATE_WORDS). Names, companies, clients, products, places, domains.
+  - your private words: one per line in ~/.config/receipts/private-words.txt (or --words,
+    or $RECEIPTS_PRIVATE_WORDS). Names, companies, clients, products, places, domains.
     A multi-word entry also matches when its words are split across lines or joined by
     nothing, a dash, a dot or an underscore ("Acme Hidden" finds acme-hidden and acmehidden).
     Short ALL-CAPS entries match case-sensitively. Lines starting "re:" are regular expressions.
@@ -107,8 +107,8 @@ def identity_words():
 
 
 def load_rules(words_file):
-    explicit = words_file or os.environ.get("SOURCE_PROOF_PRIVATE_WORDS")
-    path = os.path.abspath(os.path.expanduser(explicit or "~/.config/source-proof/private-words.txt"))
+    explicit = words_file or os.environ.get("RECEIPTS_PRIVATE_WORDS")
+    path = os.path.abspath(os.path.expanduser(explicit or "~/.config/receipts/private-words.txt"))
     if explicit and not os.path.isfile(path):
         print(f"ERROR: the private words file {path} does not exist", file=sys.stderr)
         sys.exit(2)
@@ -500,7 +500,7 @@ def mask(s, show):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("paths", nargs="*", default=[SKILL])
-    ap.add_argument("--words", help="your private words file (default ~/.config/source-proof/private-words.txt)")
+    ap.add_argument("--words", help="your private words file (default ~/.config/receipts/private-words.txt)")
     ap.add_argument("--show", action="store_true", help="print what was found in full (default: masked)")
     a = ap.parse_args()
     rules, words_path, loaded = load_rules(a.words)
@@ -519,7 +519,7 @@ def main():
         for f, n, kind, m in c.findings:
             print(f"  {f}{':' + str(n) if n else ''}  {kind}" + (f": {mask(m, a.show)}" if m else ""))
     if not words_path or not loaded:
-        print("\nFAIL: " + ("no private words file at ~/.config/source-proof/private-words.txt" if not words_path else f"{words_path} is empty")
+        print("\nFAIL: " + ("no private words file at ~/.config/receipts/private-words.txt" if not words_path else f"{words_path} is empty")
               + ". Put your names, companies, clients, products and places in it, one per line, then run this again.")
         sys.exit(1)
     if c.findings:
